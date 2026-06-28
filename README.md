@@ -147,9 +147,16 @@ docker compose up --build
 Useful URLs:
 
 - Payment API: `http://localhost:8081`
-- Kafka UI: `http://localhost:8080`
-- Prometheus: `http://localhost:9090`
-- Grafana: `http://localhost:3000`
+- Kafka UI: `http://localhost:9080`
+- Prometheus: `http://localhost:19090`
+- Grafana: `http://localhost:13000`
+
+Default host ports are chosen to avoid collisions with other local banking demos:
+
+- Kafka broker: `localhost:19092`
+- PostgreSQL: `localhost:55432`
+- Redis: `localhost:16379`
+- OpenTelemetry OTLP: `localhost:14317` and `localhost:14318`
 
 ## Simulate a Payment
 
