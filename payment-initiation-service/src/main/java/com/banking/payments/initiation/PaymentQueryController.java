@@ -18,7 +18,7 @@ public class PaymentQueryController {
     }
 
     @GetMapping("/{paymentId}")
-    PaymentProjection status(@PathVariable String paymentId) {
+    PaymentProjection status(@PathVariable("paymentId") String paymentId) {
         return queryRepository.findByPaymentId(paymentId)
                 .orElseThrow(() -> new IllegalArgumentException("Payment not found: " + paymentId));
     }

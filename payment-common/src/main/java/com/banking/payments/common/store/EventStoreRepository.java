@@ -6,6 +6,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
+import java.sql.Timestamp;
+
 @Repository
 public class EventStoreRepository {
 
@@ -23,7 +25,8 @@ public class EventStoreRepository {
                 (event_id, payment_id, event_type, event_payload, occurred_at)
                 VALUES (?, ?, ?, ?::jsonb, ?)
                 ON CONFLICT (event_id) DO NOTHING
-                """, event.eventId(), event.paymentId(), event.status().name(), toJson(event), event.occurredAt());
+                """, event.eventId(), event.paymentId(), event.status().name(), toJson(event),
+                Timestamp.from(event.occurredAt()));
     }
 
     public void updateProjection(PaymentEvent event) {
@@ -34,8 +37,9 @@ public class EventStoreRepository {
                 ON CONFLICT (payment_id) DO UPDATE SET
                     payment_status = excluded.payment_status,
                     updated_at = excluded.updated_at
-                """, event.paymentId(), event.paymentType().name(), event.status().name(), event.amount(),
-                event.currency(), event.debtorAccount(), event.creditorAccount(), event.occurredAt());
+                """, event.paymentId(), event.paymentType().name(), event.status().name(),
+                event.amount(), event.currency(), event.debtorAccount(), event.creditorAccount(),
+                Timestamp.from(event.occurredAt()));
     }
 
     private String toJson(PaymentEvent event) {
